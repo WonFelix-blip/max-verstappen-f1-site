@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Max Verstappen | 马克斯·维斯塔潘 - 红牛F1传奇</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans SC',sans-serif;background:#0a0a0a;color:#f1f1f1;overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:#dc2626;border-radius:4px}
+
+/* === Navigation === */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:2px solid #dc2626;transition:all .3s}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:64px}
+.logo{font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:900;color:#facc15;letter-spacing:2px;text-shadow:0 0 10px rgba(250,204,21,0.4);display:flex;align-items:center;gap:10px}
+.logo span{color:#dc2626}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:#e5e5e5;text-decoration:none;font-size:0.88rem;font-weight:500;letter-spacing:0.5px;position:relative;padding:4px 0;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:#dc2626;transition:width .3s}
+.nav-links a:hover{color:#facc15}
+.nav-links a:hover::after{width:100%}
+.mobile-toggle{display:none;background:none;border:none;color:#facc15;font-size:1.5rem;cursor:pointer}
+
+/* === Hero === */
+#hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#hero-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1}
+.hero-bg-image{position:absolute;top:0;right:0;width:55%;height:100%;z-index:2;background:url('verstappen-hero.png') no-repeat right center;background-size:cover;mask-image:linear-gradient(to right,transparent 0%,black 40%);-webkit-mask-image:linear-gradient(to right,transparent 0%,black 40%);opacity:0.95;transition:all .5s}
+.hero-content{position:relative;z-index:3;text-align:left;padding:0 20px 0 60px;max-width:1400px;width:100%;margin:0 auto}
+.hero-badge{display:inline-block;background:rgba(220,38,38,0.15);border:1px solid #dc2626;color:#facc15;padding:6px 20px;border-radius:2px;font-family:'Orbitron',sans-serif;font-size:0.8rem;letter-spacing:4px;margin-bottom:24px;animation:fadeInDown 1s ease}
+.hero-title{font-family:'Orbitron',sans-serif;font-size:clamp(2.5rem,8vw,6rem);font-weight:900;line-height:1.1;color:#fff;text-shadow:0 0 40px rgba(220,38,38,0.5),0 4px 20px rgba(0,0,0,0.8);animation:fadeInUp 1s .2s both;max-width:55%}
+.hero-title .red{color:#dc2626}
+.hero-title .gold{color:#facc15;text-shadow:0 0 30px rgba(250,204,21,0.5)}
+.hero-subtitle{font-size:clamp(1rem,2.5vw,1.4rem);color:#a1a1aa;margin-top:16px;font-weight:300;letter-spacing:2px;animation:fadeInUp 1s .4s both;max-width:55%}
+.hero-stats{display:flex;justify-content:flex-start;gap:48px;margin-top:48px;flex-wrap:wrap;animation:fadeInUp 1s .6s both}
+.hero-webmaster{display:flex;align-items:center;gap:14px;margin-top:32px;padding:12px 20px;background:rgba(250,204,21,0.06);border:1px solid rgba(250,204,21,0.2);border-radius:8px;width:fit-content;animation:fadeInUp 1s .8s both}
+.hero-webmaster-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#facc15);display:flex;align-items:center;justify-content:center;font-weight:900;color:#0a0a0a;font-size:0.75rem}
+.hero-webmaster-info{display:flex;flex-direction:column}
+.hero-webmaster-name{font-weight:700;color:#facc15;font-size:0.95rem;letter-spacing:1px}
+.hero-webmaster-slogan{font-size:0.8rem;color:#9ca3af;font-style:italic}
+.stat-item{text-align:center}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;color:#facc15;line-height:1}
+.stat-label{font-size:0.8rem;color:#9ca3af;letter-spacing:1px;margin-top:6px;text-transform:uppercase}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;animation:bounce 2s infinite}
+.hero-scroll span{display:block;width:24px;height:40px;border:2px solid rgba(250,204,21,0.5);border-radius:12px;position:relative}
+.hero-scroll span::before{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:4px;height:8px;background:#facc15;border-radius:2px;animation:scrollWheel 2s infinite}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+@keyframes scrollWheel{0%{opacity:1;top:6px}100%{opacity:0;top:22px}}
+
+/* === Section Common === */
+.section{padding:100px 24px;max-width:1400px;margin:0 auto;opacity:0;transform:translateY(40px);transition:all .8s ease}
+.section.visible{opacity:1;transform:translateY(0)}
+.section-header{text-align:center;margin-bottom:64px}
+.section-tag{font-family:'Orbitron',sans-serif;color:#dc2626;font-size:0.8rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:700;color:#fff;margin-bottom:16px}
+.section-title span{color:#facc15}
+.section-desc{color:#9ca3af;max-width:600px;margin:0 auto;font-size:1.05rem}
+
+/* === Timeline === */
+.timeline{position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#dc2626,#facc15,#dc2626)}
+.timeline-item{position:relative;margin-bottom:48px;opacity:0;transform:translateX(-30px);transition:all .6s ease}
+.timeline-item.visible{opacity:1;transform:translateX(0)}
+.timeline-dot{position:absolute;left:-36px;top:4px;width:20px;height:20px;border-radius:50%;background:#0a0a0a;border:3px solid #dc2626;box-shadow:0 0 12px rgba(220,38,38,0.5);z-index:2}
+.timeline-item:nth-child(even) .timeline-dot{border-color:#facc15;box-shadow:0 0 12px rgba(250,204,21,0.5)}
+.timeline-year{font-family:'Orbitron',sans-serif;color:#dc2626;font-size:0.85rem;font-weight:700;letter-spacing:1px;margin-bottom:6px}
+.timeline-item:nth-child(even) .timeline-year{color:#facc15}
+.timeline-content{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-left:3px solid #dc2626;padding:20px 24px;border-radius:0 8px 8px 0;transition:all .3s}
+.timeline-content:hover{background:rgba(255,255,255,0.06);transform:translateX(6px)}
+.timeline-item:nth-child(even) .timeline-content{border-left-color:#facc15}
+.timeline-content h3{font-size:1.15rem;margin-bottom:8px;color:#fff}
+.timeline-content p{color:#a1a1aa;font-size:0.95rem}
+
+/* === Events Grid === */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.event-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;transition:all .4s;position:relative;cursor:pointer;display:block;text-decoration:none;color:inherit}
+.event-card:hover{transform:translateY(-8px);border-color:rgba(220,38,38,0.4);box-shadow:0 20px 40px rgba(220,38,38,0.1)}
+.event-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#dc2626,#facc15,#dc2626);opacity:0;transition:opacity .3s}
+.event-card:hover::before{opacity:1}
+.event-card .event-link-hint{position:absolute;bottom:12px;right:16px;font-size:0.7rem;color:#6b7280;opacity:0;transition:opacity .3s;display:flex;align-items:center;gap:4px}
+.event-card:hover .event-link-hint{opacity:1}
+.event-img{height:180px;background:linear-gradient(135deg,#1e1b4b,#312e81);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:3rem;color:rgba(255,255,255,0.08);position:relative;overflow:hidden}
+.event-img .event-icon{position:relative;z-index:1;font-size:2.5rem;color:#facc15;text-shadow:0 0 20px rgba(250,204,21,0.3)}
+.event-body{padding:20px 24px 24px}
+.event-date{font-family:'Orbitron',sans-serif;color:#dc2626;font-size:0.75rem;letter-spacing:1px;margin-bottom:8px}
+.event-body h3{font-size:1.1rem;margin-bottom:10px;color:#fff}
+.event-body p{color:#a1a1aa;font-size:0.92rem;line-height:1.6}
+.event-tag{display:inline-block;background:rgba(220,38,38,0.12);color:#f87171;padding:3px 10px;border-radius:4px;font-size:0.75rem;margin-top:12px}
+
+/* === News === */
+.news-list{display:flex;flex-direction:column;gap:20px}
+.news-item{display:flex;gap:24px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:24px;transition:all .3s;align-items:flex-start;cursor:pointer;position:relative;text-decoration:none;color:inherit}
+.news-item:hover{border-color:rgba(220,38,38,0.3);background:rgba(255,255,255,0.05)}
+.news-item::after{content:'🔗';position:absolute;right:20px;top:50%;transform:translateY(-50%);opacity:0;transition:opacity .3s;color:#6b7280;font-size:1rem}
+.news-item:hover::after{opacity:1}
+.news-thumb{width:160px;height:100px;background:linear-gradient(135deg,#1e1b4b,#4c1d95);border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.news-content{flex:1}
+.news-meta{display:flex;gap:16px;margin-bottom:8px;font-size:0.78rem;color:#6b7280}
+.news-meta .news-cat{color:#facc15;background:rgba(250,204,21,0.1);padding:2px 10px;border-radius:4px}
+.news-content h3{font-size:1.15rem;margin-bottom:8px;color:#fff;transition:color .3s}
+.news-item:hover h3{color:#facc15}
+.news-content p{color:#9ca3af;font-size:0.92rem}
+
+/* === Gallery === */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.gallery-item{aspect-ratio:4/3;border-radius:10px;overflow:hidden;position:relative;cursor:pointer;transition:all .4s;background:linear-gradient(135deg,#1e1b4b,#312e81,#4c1d95);display:block;text-decoration:none;color:inherit}
+.gallery-item:hover{transform:scale(1.03);box-shadow:0 12px 30px rgba(220,38,38,0.2);z-index:2}
+.gallery-item .g-overlay{position:absolute;inset:0;background:rgba(10,10,10,0.7);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.gallery-item:hover .g-overlay{opacity:1}
+.gallery-item .g-icon{color:#facc15;font-size:2rem}
+.gallery-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background-size:cover;background-position:center}
+.gallery-placeholder .g-emoji{font-size:3rem;opacity:0.4}
+.gallery-placeholder .g-text{color:rgba(255,255,255,0.25);font-size:0.8rem;font-family:'Orbitron',sans-serif}
+.gallery-real-img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery-item:hover .gallery-real-img{transform:scale(1.08)}
+.gallery-caption{position:absolute;bottom:0;left:0;width:100%;padding:10px 14px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.82rem;backdrop-filter:blur(4px);transform:translateY(100%);transition:transform .3s}
+.gallery-item:hover .gallery-caption{transform:translateY(0)}
+.gallery-link-hint{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.5);color:#facc15;padding:3px 10px;border-radius:4px;font-size:0.72rem;opacity:0;transition:opacity .3s}
+.gallery-item:hover .gallery-link-hint{opacity:1}
+
+/* === Lightbox === */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:2000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:40px}
+.lightbox.active{display:flex}
+.lightbox-img{max-width:90%;max-height:80vh;border-radius:8px;border:2px solid rgba(220,38,38,0.3)}
+.lightbox-close{position:absolute;top:24px;right:32px;color:#fff;font-size:2.5rem;cursor:pointer;transition:color .3s}
+.lightbox-close:hover{color:#dc2626}
+.lightbox-caption{color:#9ca3af;margin-top:16px;font-size:1rem;text-align:center}
+
+/* === Forum === */
+.forum-tabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+.forum-tab{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;padding:8px 20px;border-radius:6px;cursor:pointer;transition:all .3s;font-size:0.9rem}
+.forum-tab:hover{border-color:#dc2626;color:#fff}
+.forum-tab.active{background:#dc2626;color:#fff;border-color:#dc2626}
+.forum-list{display:flex;flex-direction:column;gap:14px}
+.forum-post{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:20px 24px;transition:all .3s}
+.forum-post:hover{border-color:rgba(220,38,38,0.25);background:rgba(255,255,255,0.05)}
+.forum-post-header{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.forum-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#facc15);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0a0a0a;font-size:0.85rem}
+.forum-author{font-weight:600;color:#e5e5e5}
+.forum-time{color:#6b7280;font-size:0.8rem}
+.forum-tag{background:rgba(250,204,21,0.1);color:#facc15;padding:2px 10px;border-radius:4px;font-size:0.75rem}
+.forum-post h4{color:#fff;margin-bottom:6px;font-size:1.05rem}
+.forum-post p{color:#9ca3af;font-size:0.92rem;line-height:1.5}
+.forum-actions{display:flex;gap:20px;margin-top:12px;font-size:0.85rem;color:#6b7280}
+.forum-actions span{cursor:pointer;transition:color .3s;display:flex;align-items:center;gap:4px}
+.forum-actions span:hover{color:#dc2626}
+.forum-form{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:24px;margin-top:32px}
+.forum-form h3{color:#facc15;margin-bottom:16px;font-size:1.1rem}
+.forum-form input,.forum-form textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px 16px;color:#fff;font-family:inherit;margin-bottom:12px;outline:none;transition:border-color .3s}
+.forum-form input:focus,.forum-form textarea:focus{border-color:#dc2626}
+.forum-form textarea{min-height:100px;resize:vertical}
+.forum-btn{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;border:none;padding:12px 32px;border-radius:8px;font-family:inherit;font-weight:600;cursor:pointer;transition:all .3s;letter-spacing:1px}
+.forum-btn:hover{box-shadow:0 8px 20px rgba(220,38,38,0.3);transform:translateY(-2px)}
+
+/* === Games === */
+.games-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px}
+.game-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:28px;transition:all .3s}
+.game-card:hover{border-color:rgba(220,38,38,0.3);box-shadow:0 16px 40px rgba(0,0,0,0.3)}
+.game-card h3{font-family:'Orbitron',sans-serif;color:#facc15;font-size:1.2rem;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.game-card>p{color:#9ca3af;font-size:0.9rem;margin-bottom:20px}
+#raceCanvas,#quizArea{width:100%;border-radius:10px;background:#0f0f0f;border:1px solid rgba(255,255,255,0.1);display:block;margin:0 auto}
+.game-controls{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.game-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:10px 24px;border-radius:8px;cursor:pointer;font-family:inherit;transition:all .3s;font-weight:500}
+.game-btn:hover{background:#dc2626;border-color:#dc2626}
+.game-btn.primary{background:#dc2626;border-color:#dc2626}
+.game-btn.primary:hover{background:#b91c1c}
+.game-score{text-align:center;font-family:'Orbitron',sans-serif;font-size:1.2rem;color:#facc15;margin-top:12px}
+.quiz-option{display:block;width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#e5e5e5;padding:14px 20px;border-radius:8px;margin-bottom:10px;cursor:pointer;transition:all .2s;text-align:left;font-family:inherit;font-size:0.95rem}
+.quiz-option:hover{background:rgba(220,38,38,0.15);border-color:#dc2626}
+.quiz-option.correct{background:rgba(34,197,94,0.15);border-color:#22c55e}
+.quiz-option.wrong{background:rgba(239,68,68,0.15);border-color:#ef4444}
+.quiz-progress{height:4px;background:rgba(255,255,255,0.1);border-radius:2px;margin-bottom:20px;overflow:hidden}
+.quiz-progress-bar{height:100%;background:linear-gradient(90deg,#dc2626,#facc15);transition:width .3s}
+#quizQuestion{font-size:1.1rem;color:#fff;margin-bottom:20px;font-weight:500}
+
+/* === Stats === */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;margin-bottom:48px}
+.stat-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:24px;text-align:center;transition:all .3s;position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,#dc2626,#facc15);transform:scaleX(0);transition:transform .3s}
+.stat-card:hover::after{transform:scaleX(1)}
+.stat-card:hover{border-color:rgba(220,38,38,0.3);transform:translateY(-4px)}
+.stat-card .s-num{font-family:'Orbitron',sans-serif;font-size:2.2rem;font-weight:900;color:#facc15;line-height:1}
+.stat-card .s-label{color:#9ca3af;font-size:0.85rem;margin-top:8px}
+.stat-card .s-icon{font-size:1.6rem;margin-bottom:8px}
+
+/* === Quotes === */
+.quotes-carousel{position:relative;overflow:hidden;padding:40px 0}
+.quote-item{text-align:center;max-width:800px;margin:0 auto;padding:0 20px;transition:opacity .5s}
+.quote-item.active{opacity:1}
+.quote-text{font-size:clamp(1.1rem,3vw,1.5rem);color:#e5e5e5;font-style:italic;line-height:1.7;position:relative;padding:0 30px}
+.quote-text::before,.quote-text::after{font-size:3rem;color:#dc2626;opacity:0.3;position:absolute;font-family:serif;line-height:1}
+.quote-text::before{content:'"';top:-10px;left:-10px}
+.quote-text::after{content:'"';bottom:-30px;right:-10px}
+.quote-author{color:#facc15;margin-top:20px;font-weight:600;letter-spacing:1px}
+.quote-nav{display:flex;justify-content:center;gap:12px;margin-top:28px}
+.quote-nav button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff;cursor:pointer;transition:all .3s;font-size:1rem}
+.quote-nav button:hover{background:#dc2626;border-color:#dc2626}
+
+/* === Fan Wall === */
+.fan-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.fan-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:20px;transition:all .3s}
+.fan-card:hover{border-color:rgba(220,38,38,0.25);transform:translateY(-4px)}
+.fan-card-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.fan-flag{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#facc15);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.fan-name{font-weight:600;color:#e5e5e5;font-size:0.95rem}
+.fan-location{font-size:0.78rem;color:#6b7280}
+.fan-card p{color:#a1a1aa;font-size:0.9rem;line-height:1.5}
+
+/* === Footer === */
+footer{background:#050505;border-top:2px solid #dc2626;padding:60px 24px 30px}
+.footer-inner{max-width:1400px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;margin-bottom:40px}
+.footer-col h4{color:#facc15;font-family:'Orbitron',sans-serif;font-size:0.9rem;letter-spacing:1px;margin-bottom:16px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px}
+.footer-col a{color:#9ca3af;text-decoration:none;font-size:0.9rem;transition:color .3s}
+.footer-col a:hover{color:#dc2626}
+.footer-bottom{text-align:center;padding-top:24px;border-top:1px solid rgba(255,255,255,0.06);color:#6b7280;font-size:0.85rem}
+.footer-bottom span{color:#dc2626}
+
+/* === Responsive === */
+@media(max-width:768px){
+.nav-links{display:none;position:absolute;top:64px;left:0;width:100%;background:rgba(10,10,10,0.98);flex-direction:column;padding:16px 24px;gap:12px;border-bottom:1px solid #dc2626}
+.nav-links.open{display:flex}
+.mobile-toggle{display:block}
+.hero-bg-image{width:70%;mask-image:linear-gradient(to right,transparent 0%,black 55%);-webkit-mask-image:linear-gradient(to right,transparent 0%,black 55%)}
+.hero-title,.hero-subtitle{max-width:65%}
+.hero-stats{gap:24px}
+.stat-num{font-size:1.8rem}
+.news-item{flex-direction:column}
+.news-thumb{width:100%;height:140px}
+.timeline{padding-left:28px}
+.timeline-dot{left:-24px;width:16px;height:16px}
+.games-container{grid-template-columns:1fr}
+.section{padding:72px 16px}
+}
+@media(max-width:480px){
+.hero-bg-image{width:85%;opacity:0.7}
+.hero-title,.hero-subtitle{max-width:80%}
+.hero-stats{gap:16px}
+}
+
+/* === Speed lines animation in sections === */
+.speed-lines{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0.06}
+.speed-line{position:absolute;height:1px;background:#facc15;animation:speedLine 1.5s linear infinite}
+@keyframes speedLine{0%{transform:translateX(-100%);opacity:0}50%{opacity:1}100%{transform:translateX(100vw);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+<div class="nav-inner">
+<div class="logo"><span>MAX</span> VERSTAPPEN</div>
+<button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="#hero">首页</a></li>
+<li><a href="#biography">生平历史</a></li>
+<li><a href="#events">历史大事</a></li>
+<li><a href="#news">最新新闻</a></li>
+<li><a href="#gallery">精彩照片</a></li>
+<li><a href="#forum">车友论坛</a></li>
+<li><a href="#games">趣味游戏</a></li>
+<li><a href="#stats">数据统计</a></li>
+</ul>
+</div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+<canvas id="hero-canvas"></canvas>
+<div class="hero-bg-image"></div>
+<div class="hero-content">
+<div class="hero-badge">ORACLE RED BULL RACING</div>
+<h1 class="hero-title">MAX <span class="red">VER</span><span class="gold">STAPPEN</span></h1>
+<p class="hero-subtitle">四届F1世界冠军 | 红牛车队王牌车手 | 赛道上的绝对王者</p>
+<div class="hero-stats">
+<div class="stat-item"><div class="stat-num">4x</div><div class="stat-label">世界冠军</div></div>
+<div class="stat-item"><div class="stat-num">63+</div><div class="stat-label">分站冠军</div></div>
+<div class="stat-item"><div class="stat-num">41+</div><div class="stat-label">杆位</div></div>
+<div class="stat-item"><div class="stat-num">2015</div><div class="stat-label">F1首秀</div></div>
+</div>
+<div class="hero-webmaster">
+<div class="hero-webmaster-avatar">撒</div>
+<div class="hero-webmaster-info">
+<div class="hero-webmaster-name">站长：撒币哥</div>
+<div class="hero-webmaster-slogan">"撒最快的币，追最猛的车"</div>
+</div>
+</div>
+</div>
+<div class="hero-scroll"><span></span></div>
+</section>
+
+<!-- Biography -->
+<section id="biography" class="section">
+<div class="section-header">
+<div class="section-tag">Biography</div>
+<h2 class="section-title"><span>传奇</span>诞生之路</h2>
+<p class="section-desc">从卡丁车天才到四届世界冠军，维斯塔潘用速度书写历史。</p>
+</div>
+<div class="timeline">
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1997年9月30日</div><div class="timeline-content"><h3>比利时哈瑟尔特出生</h3><p>马克斯·维斯塔潘出生于赛车世家，父亲约斯·维斯塔潘是前F1车手，母亲索菲·库彭是比利时籍前卡丁车手。</p></div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2005年</div><div class="timeline-content"><h3>卡丁车生涯起步</h3><p>年仅7岁开始参加卡丁车比赛，展现出惊人的天赋，迅速横扫荷兰及比利时各项青少年赛事。</p></div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2013年</div><div class="timeline-content"><h3>进入方程式赛车</h3><p>参加欧洲F3锦标赛，以16岁的年龄创造了最年轻参赛纪录，并在斯帕赛道赢得首胜。</p></div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2015年3月</div><div class="timeline-content"><h3>F1历史最年轻首秀</h3><p>代表红牛二队（Toro Rosso）在澳大利亚站完成F1首秀，年仅17岁166天，打破最年轻F1车手纪录。</p></div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2016年5月</div><div class="timeline-content"><h3>西班牙站首胜</h3><p>代表红牛车队在西班牙大奖赛夺冠，以18岁228天的年龄成为F1史上最年轻分站冠军。</p></div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2021年12月</div><div class="timeline-content"><h3>首夺世界冠军</h3><p>在阿布扎比收官战的最后一圈超越汉密尔顿，以戏剧性的方式夺得生涯首个F1世界冠军。</p></div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2022年</div><div class="timeline-content"><h3>第二座世界冠军</h3><p>在日本大奖赛提前锁定年度车手冠军，展现统治级表现，奠定红牛王朝基础。</p></div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2023年</div><div class="timeline-content"><h3>历史单季19胜</h3><p>单赛季斩获19场胜利，创造F1历史单季最高胜场纪录，第三次加冕世界冠军。</p></div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2024年</div><div class="timeline-content"><h3>四连冠伟业</h3><p>在拉斯维加斯大奖赛提前锁定年度冠军，成为F1历史上第五位四夺世界冠军的车手。</p></div></div>
+</div>
+</section>
+
+<!-- Events -->
+<section id="events" class="section">
+<div class="section-header">
+<div class="section-tag">Historic Moments</div>
+<h2 class="section-title">历史<span>大事</span></h2>
+<p class="section-desc">那些定义维斯塔潘职业生涯的经典瞬间。</p>
+</div>
+<div class="events-grid">
+<div class="event-card" onclick="window.open('https://en.wikipedia.org/wiki/2021_Abu_Dhabi_Grand_Prix','_blank')">
+<div class="event-img"><span class="event-icon">🏆</span></div>
+<div class="event-body">
+<div class="event-date">2021.12.12 · 阿布扎比</div>
+<h3>首夺世界冠军</h3>
+<p>最后一圈超越汉密尔顿，安全车争议中抢下冠军，终结梅赛德斯七年统治。</p>
+<span class="event-tag">世界冠军</span>
+<span class="event-link-hint">🔗 查看详情</span>
+</div>
+</div>
+<div class="event-card" onclick="window.open('https://en.wikipedia.org/wiki/2016_Spanish_Grand_Prix','_blank')">
+<div class="event-img"><span class="event-icon">⚡</span></div>
+<div class="event-body">
+<div class="event-date">2016.05.15 · 西班牙</div>
+<h3>最年轻分站冠军</h3>
+<p>18岁228天，在巴塞罗那赛道首夺分站冠军，一战封神。</p>
+<span class="event-tag">纪录</span>
+<span class="event-link-hint">🔗 查看详情</span>
+</div>
+</div>
+<div class="event-card" onclick="window.open('https://en.wikipedia.org/wiki/2023_Formula_One_World_Championship','_blank')">
+<div class="event-img"><span class="event-icon">🔥</span></div>
+<div class="event-body">
+<div class="event-date">2023赛季</div>
+<h3>单季19胜创历史</h3>
+<p>全年22站比赛赢下19场，胜率高达86.4%，堪称F1史上最具统治力的赛季。</p>
+<span class="event-tag">历史纪录</span>
+<span class="event-link-hint">🔗 查看详情</span>
+</div>
+</div>
+<div class="event-card" onclick="window.open('https://en.wikipedia.org/wiki/2016_Brazilian_Grand_Prix','_blank')">
+<div class="event-img"><span class="event-icon">🌧️</span></div>
+<div class="event-body">
+<div class="event-date">2016.10 · 巴西</div>
+<h3>雨战大师级表现</h3>
+<p>英特拉格斯雨战中从第16位起步一路追赶至第3名，展现超凡雨战天赋。</p>
+<span class="event-tag">经典雨战</span>
+<span class="event-link-hint">🔗 查看详情</span>
+</div>
+</div>
+<div class="event-card" onclick="window.open('https://en.wikipedia.org/wiki/2022_Japanese_Grand_Prix','_blank')">
+<div class="event-img"><span class="event-icon">🏁</span></div>
+<div class="event-body">
+<div class="event-date">2022.10.09 · 日本</div>
+<h3>提前锁定世界冠军</h3>
+<p>铃鹿赛道在大雨中夺冠，职业生涯第二次加冕年度车手总冠军。</p>
+<span class="event-tag">世界冠军</span>
+<span class="event-link-hint">🔗 查看详情</span>
+</div>
+</div>
+<div class="event-card" onclick="window.open('https://en.wikipedia.org/wiki/2021_British_Grand_Prix','_blank')">
+<div class="event-img"><span class="event-icon">💥</span></div>
+<div class="event-body">
+<div class="event-date">2021.07 · 银石</div>
+<h3>银石300km/h碰撞</h3>
+<p>与汉密尔顿的第一圈高速碰撞，51G撞击后仅短暂休整即重返赛场。</p>
+<span class="event-tag">传奇时刻</span>
+<span class="event-link-hint">🔗 查看详情</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- News -->
+<section id="news" class="section">
+<div class="section-header">
+<div class="section-tag">Latest News</div>
+<h2 class="section-title">最新<span>新闻</span></h2>
+<p class="section-desc">维斯塔潘与红牛车队的最新动态与赛况。</p>
+</div>
+<div class="news-list">
+<div class="news-item" onclick="window.open('https://www.formula1.com/en/racing/2026.html','_blank')">
+<div class="news-thumb">📰</div>
+<div class="news-content">
+<div class="news-meta"><span>2026-05-09</span><span class="news-cat">赛事前瞻</span></div>
+<h3>迈阿密大奖赛前瞻：维斯塔潘剑指赛季第五胜</h3>
+<p>红牛车队在迈阿密赛道进行密集测试，维斯塔潘表示对RB22赛车调校充满信心，期待延续连胜势头。</p>
+</div>
+</div>
+<div class="news-item" onclick="window.open('https://www.redbullracing.com/drivers/max-verstappen','_blank')">
+<div class="news-thumb">🏎️</div>
+<div class="news-content">
+<div class="news-meta"><span>2026-05-06</span><span class="news-cat">车队动态</span></div>
+<h3>霍纳确认维斯塔潘将留守红牛至2028年</h3>
+<p>红牛车队负责人克里斯蒂安·霍纳在新闻发布会上明确表示，维斯塔潘的长期合同将确保他继续效力红牛。</p>
+</div>
+</div>
+<div class="news-item" onclick="window.open('https://www.formula1.com/en/latest','_blank')">
+<div class="news-thumb">🛠️</div>
+<div class="news-content">
+<div class="news-meta"><span>2026-05-02</span><span class="news-cat">技术升级</span></div>
+<h3>红牛带来重大空气动力学升级包</h3>
+<p>全新前翼和底板设计预计将为RB22带来单圈0.3秒的提升，维斯塔潘在模拟器测试中给出积极反馈。</p>
+</div>
+</div>
+<div class="news-item" onclick="window.open('https://www.formula1.com/en/drivers/max-verstappen','_blank')">
+<div class="news-thumb">🎙️</div>
+<div class="news-content">
+<div class="news-meta"><span>2026-04-28</span><span class="news-cat">采访</span></div>
+<h3>维斯塔潘：法拉利和迈凯伦仍是主要威胁</h3>
+<p>尽管目前领跑车手积分榜，维斯塔潘在采访中保持谦逊，强调竞争对手的竞争力不容小觑。</p>
+</div>
+</div>
+<div class="news-item" onclick="window.open('https://www.formula1.com/en/racing/2026/Saudi_Arabia','_blank')">
+<div class="news-thumb">🏅</div>
+<div class="news-content">
+<div class="news-meta"><span>2026-04-20</span><span class="news-cat">比赛战报</span></div>
+<h3>沙特站夺冠！维斯塔潘赛季四连胜</h3>
+<p>在吉达滨海赛道，维斯塔潘从杆位出发一路领跑，最终以15秒优势轻松夺冠。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="section">
+<div class="section-header">
+<div class="section-tag">Gallery</div>
+<h2 class="section-title">精彩<span>照片</span></h2>
+<p class="section-desc">赛道上的经典瞬间与荣耀时刻。</p>
+</div>
+<div class="gallery-grid">
+<div class="gallery-item" data-caption="2021美国大奖赛 · 奥斯汀站">
+<img class="gallery-real-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/13/138b/Max_Verstappen_(Austin_2021).jpg/800px-Max_Verstappen_(Austin_2021).jpg" alt="2021美国大奖赛">
+<div class="g-overlay"><div class="g-icon">🔍</div></div>
+<div class="gallery-caption">2021 美国大奖赛 · 奥斯汀</div>
+</div>
+<div class="gallery-item" data-caption="史上最年轻分站冠军 · 2016">
+<img class="gallery-real-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b5/b56f/Max_Verstappen_(26754704080).jpg/800px-Max_Verstappen_(26754704080).jpg" alt="史上最年轻分站冠军">
+<div class="g-overlay"><div class="g-icon">🔍</div></div>
+<div class="gallery-caption">史上最年轻分站冠军</div>
+</div>
+<div class="gallery-item" data-caption="红牛车队时期 · 赛道英姿">
+<img class="gallery-real-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/14/1481/Max_Verstappen_(36132602681).jpg/800px-Max_Verstappen_(36132602681).jpg" alt="红牛车队时期">
+<div class="g-overlay"><div class="g-icon">🔍</div></div>
+<div class="gallery-caption">红牛车队 · 赛道英姿</div>
+</div>
+<div class="gallery-item" data-caption="围场肖像 · 专注时刻">
+<img class="gallery-real-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4a/4afd/Max_Verstappen_(33964170645).jpg/800px-Max_Verstappen_(33964170645).jpg" alt="围场肖像">
+<div class="g-overlay"><div class="g-icon">🔍</div></div>
+<div class="gallery-caption">围场肖像 · 专注时刻</div>
+</div>
+<div class="gallery-item" data-caption="红牛车队 · 赛前准备">
+<img class="gallery-real-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/fa/fae6/Max_Verstappen_(27442320916).jpg/800px-Max_Verstappen_(27442320916).jpg" alt="赛前准备">
+<div class="g-overlay"><div class="g-icon">🔍</div></div>
+<div class="gallery-caption">红牛车队 · 赛前准备</div>
+</div>
+<div class="gallery-item" data-caption="围场瞬间 · 车手风采">
+<img class="gallery-real-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0f/0f40/Max_Verstappen_(37949014232).jpg/800px-Max_Verstappen_(37949014232).jpg" alt="围场瞬间">
+<div class="g-overlay"><div class="g-icon">🔍</div></div>
+<div class="gallery-caption">围场瞬间 · 车手风采</div>
+</div>
+<div class="gallery-item" data-caption="2019赛季 · 红牛战车">
+<img class="gallery-real-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c2/c27c/Max_Verstappen-Red_Bull-2019_(5).jpg/800px-Max_Verstappen-Red_Bull-2019_(5).jpg" alt="2019赛季红牛">
+<div class="g-overlay"><div class="g-icon">🔍</div></div>
+<div class="gallery-caption">2019赛季 · 红牛战车</div>
+</div>
+<div class="gallery-item" data-caption="RB19赛车 · Petersen汽车博物馆">
+<img class="gallery-real-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0a/0a62/Max_Verstappen_Red_Bull_RB19_Petersen_Automotive_Museum.jpg/800px-Max_Verstappen_Red_Bull_RB19_Petersen_Automotive_Museum.jpg" alt="RB19博物馆展出">
+<div class="g-overlay"><div class="g-icon">🔍</div></div>
+<div class="gallery-caption">RB19 · Petersen汽车博物馆</div>
+</div>
+</div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+<span class="lightbox-close" onclick="closeLightbox()">×</span>
+<div class="lightbox-img" id="lightboxContent" style="display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif;font-size:4rem;color:rgba(255,255,255,0.1);min-height:300px;background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:10px;">PHOTO</div>
+<div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- Forum -->
+<section id="forum" class="section">
+<div class="section-header">
+<div class="section-tag">Fan Forum</div>
+<h2 class="section-title">车友<span>互动论坛</span></h2>
+<p class="section-desc">与全球维斯塔潘车迷一起讨论、分享与互动。</p>
+</div>
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;padding:14px 20px;background:rgba(250,204,21,0.04);border:1px solid rgba(250,204,21,0.15);border-radius:10px;max-width:fit-content;margin-left:auto;margin-right:auto;">
+<div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#facc15);display:flex;align-items:center;justify-content:center;font-weight:900;color:#0a0a0a;font-size:0.8rem;">撒</div>
+<div>
+<div style="font-weight:700;color:#facc15;font-size:0.95rem;">站长撒币哥致辞</div>
+<div style="font-size:0.85rem;color:#9ca3af;font-style:italic;">"撒最快的币，追最猛的车 — 欢迎来我的P房吹水！"</div>
+</div>
+</div>
+<div class="forum-tabs">
+<button class="forum-tab active" onclick="filterForum('all',this)">全部话题</button>
+<button class="forum-tab" onclick="filterForum('race',this)">赛事讨论</button>
+<button class="forum-tab" onclick="filterForum('tech',this)">技术分析</button>
+<button class="forum-tab" onclick="filterForum('fan',this)">车迷天地</button>
+<button class="forum-tab" onclick="filterForum('rumor',this)">转会传闻</button>
+</div>
+<div class="forum-list" id="forumList">
+<div class="forum-post" data-cat="race">
+<div class="forum-post-header"><div class="forum-avatar">MV</div><div class="forum-author">RedBullFan_33</div><div class="forum-time">2小时前</div><span class="forum-tag">赛事讨论</span></div>
+<h4>迈阿密大奖赛排位赛预测</h4>
+<p>大家觉得维斯塔潘能在迈阿密拿到杆位吗？法拉利和迈凯伦的排位速度也很强，关键看Q3的轮胎升温...</p>
+<div class="forum-actions"><span>👍 128</span><span>💬 45</span><span>📤 分享</span></div>
+</div>
+<div class="forum-post" data-cat="tech">
+<div class="forum-post-header"><div class="forum-avatar">F1</div><div class="forum-author">AeroGeek</div><div class="forum-time">5小时前</div><span class="forum-tag">技术分析</span></div>
+<h4>红牛新前翼空气动力学解析</h4>
+<p>从CFD模拟来看，这次前翼端板的涡流管理有明显改进，特别是在中高速弯道的下压力分布更均匀...</p>
+<div class="forum-actions"><span>👍 89</span><span>💬 32</span><span>📤 分享</span></div>
+</div>
+<div class="forum-post" data-cat="fan">
+<div class="forum-post-header"><div class="forum-avatar">NL</div><div class="forum-author">DutchLion</div><div class="forum-time">8小时前</div><span class="forum-tag">车迷天地</span></div>
+<h4>终于拿到维斯塔潘签名头盔！</h4>
+<p>在赞德沃特赛道围场外蹲了三天，终于等到了！马克斯人超级nice，还跟我聊了两句荷兰语，此生无憾了！</p>
+<div class="forum-actions"><span>👍 356</span><span>💬 67</span><span>📤 分享</span></div>
+</div>
+<div class="forum-post" data-cat="rumor">
+<div class="forum-post-header"><div class="forum-avatar">GP</div><div class="forum-author">GridPassion</div><div class="forum-time">1天前</div><span class="forum-tag">转会传闻</span></div>
+<h4>关于梅赛德斯挖角传闻的看法</h4>
+<p>虽然托托一直在示好，但我觉得维斯塔潘续约红牛到2028年是板上钉钉的事。红牛的赛车体系最适合他的驾驶风格。</p>
+<div class="forum-actions"><span>👍 214</span><span>💬 108</span><span>📤 分享</span></div>
+</div>
+<div class="forum-post" data-cat="race">
+<div class="forum-post-header"><div class="forum-avatar">RB</div><div class="forum-author">SpeedDemon</div><div class="forum-time">1天前</div><span class="forum-tag">赛事讨论</span></div>
+<h4>2026赛季目前表现评级</h4>
+<p>四轮比赛下来，维斯塔潘的表现我给S+。即使赛车不是最快的，他的驾驶也能榨取出极限。雨战更是无人能敌。</p>
+<div class="forum-actions"><span>👍 178</span><span>💬 56</span><span>📤 分享</span></div>
+</div>
+</div>
+<div class="forum-form">
+<h3>✍️ 发表新话题</h3>
+<input type="text" id="postTitle" placeholder="请输入话题标题...">
+<select id="postCat" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px 16px;color:#fff;font-family:inherit;margin-bottom:12px;outline:none;">
+<option value="race" style="background:#0a0a0a">赛事讨论</option>
+<option value="tech" style="background:#0a0a0a">技术分析</option>
+<option value="fan" style="background:#0a0a0a">车迷天地</option>
+<option value="rumor" style="background:#0a0a0a">转会传闻</option>
+</select>
+<textarea id="postBody" placeholder="分享你的想法..."></textarea>
+<button class="forum-btn" onclick="addPost()">发布话题</button>
+</div>
+</section>
+
+<!-- Games -->
+<section id="games" class="section">
+<div class="section-header">
+<div class="section-tag">Mini Games</div>
+<h2 class="section-title">趣味<span>游戏</span></h2>
+<p class="section-desc">在赛道上驰骋，在问答中挑战你的F1知识！</p>
+</div>
+<div class="games-container">
+<!-- Racing Game -->
+<div class="game-card">
+<h3>🏎️ F1极速挑战赛</h3>
+<p>使用 ← → 方向键控制赛车，躲避障碍，收集加速道具！你能跑多远？</p>
+<canvas id="raceCanvas" width="600" height="400"></canvas>
+<div class="game-controls">
+<button class="game-btn primary" onclick="startRace()">开始游戏</button>
+<button class="game-btn" onclick="resetRace()">重置</button>
+</div>
+<div class="game-score" id="raceScore">得分: 0 | 速度: 0 km/h</div>
+</div>
+<!-- Quiz Game -->
+<div class="game-card">
+<h3>❓ 维斯塔潘知识问答</h3>
+<p>测试你对Max Verstappen的了解程度，答对越多积分越高！</p>
+<div id="quizArea">
+<div style="padding:32px;text-align:center;">
+<div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgress" style="width:0%"></div></div>
+<div id="quizQuestion" style="font-size:1.2rem;color:#fff;margin-bottom:24px;font-weight:500;">准备好了吗？点击开始挑战！</div>
+<div id="quizOptions"></div>
+<div id="quizResult" style="margin-top:20px;color:#facc15;font-family:Orbitron,sans-serif;font-size:1.2rem;display:none;"></div>
+</div>
+</div>
+<div class="game-controls">
+<button class="game-btn primary" id="quizStartBtn" onclick="startQuiz()">开始问答</button>
+</div>
+<div class="game-score" id="quizScore">得分: 0 / 0</div>
+</div>
+</div>
+</section>
+
+<!-- Stats -->
+<section id="stats" class="section">
+<div class="section-header">
+<div class="section-tag">Career Stats</div>
+<h2 class="section-title">生涯<span>数据统计</span></h2>
+<p class="section-desc">数字不会说谎——维斯塔潘的传奇成就。</p>
+</div>
+<div class="stats-grid">
+<div class="stat-card"><div class="s-icon">🏆</div><div class="s-num">4</div><div class="s-label">世界冠军</div></div>
+<div class="stat-card"><div class="s-icon">🥇</div><div class="s-num">63+</div><div class="s-label">分站冠军</div></div>
+<div class="stat-card"><div class="s-icon">⏱️</div><div class="s-num">41+</div><div class="s-label">杆位</div></div>
+<div class="stat-card"><div class="s-icon">🔄</div><div class="s-num">41+</div><div class="s-label">最快圈速</div></div>
+<div class="stat-card"><div class="s-icon">🏁</div><div class="s-num">200+</div><div class="s-label">大奖赛参赛</div></div>
+<div class="stat-card"><div class="s-icon">🎯</div><div class="s-num">110+</div><div class="s-label">领奖台</div></div>
+<div class="stat-card"><div class="s-icon">📈</div><div class="s-num">1900+</div><div class="s-label">生涯积分</div></div>
+<div class="stat-card"><div class="s-icon">🔥</div><div class="s-num">10</div><div class="s-label">大满贯场次</div></div>
+</div>
+</section>
+
+<!-- Quotes -->
+<section id="quotes" class="section">
+<div class="section-header">
+<div class="section-tag">Quotes</div>
+<h2 class="section-title">经典<span>语录</span></h2>
+<p class="section-desc">赛道内外，维斯塔潘的真性情。</p>
+</div>
+<div class="quotes-carousel">
+<div class="quote-item active">
+<p class="quote-text">我不是来交朋友的，我是来赢比赛的。</p>
+<p class="quote-author">— Max Verstappen</p>
+</div>
+</div>
+<div class="quote-nav">
+<button onclick="prevQuote()">◀</button>
+<button onclick="nextQuote()">▶</button>
+</div>
+</section>
+
+<!-- Fan Wall -->
+<section id="fanwall" class="section">
+<div class="section-header">
+<div class="section-tag">Fan Wall</div>
+<h2 class="section-title">全球<span>车迷墙</span></h2>
+<p class="section-desc">来自世界各地维斯塔潘粉丝的声音。</p>
+</div>
+<div class="fan-wall">
+<div class="fan-card">
+<div class="fan-card-header"><div class="fan-flag">🇳🇱</div><div><div class="fan-name">Erik van Dijk</div><div class="fan-location">阿姆斯特丹，荷兰</div></div></div>
+<p>在赞德沃特看台上为他加油是每个荷兰车迷的骄傲。橙色海洋因他而沸腾！</p>
+</div>
+<div class="fan-card">
+<div class="fan-card-header"><div class="fan-flag">🇬🇧</div><div><div class="fan-name">Sarah Mitchell</div><div class="fan-location">伦敦，英国</div></div></div>
+<p>虽然我是英国车迷，但不得不佩服维斯塔潘的纯粹驾驶天赋。他是这个时代最完整的车手。</p>
+</div>
+<div class="fan-card">
+<div class="fan-card-header"><div class="fan-flag">🇧🇷</div><div><div class="fan-name">Carlos Silva</div><div class="fan-location">圣保罗，巴西</div></div></div>
+<p>2016年巴西雨战让我成为了他的终身粉丝。那种在极限边缘的控制力是艺术。</p>
+</div>
+<div class="fan-card">
+<div class="fan-card-header"><div class="fan-flag">🇯🇵</div><div><div class="fan-name">Takumi Sato</div><div class="fan-location">东京，日本</div></div></div>
+<p>铃鹿见证了他第二次加冕。他对赛车的尊重和对胜利的渴望令人敬佩。</p>
+</div>
+<div class="fan-card">
+<div class="fan-card-header"><div class="fan-flag">🇨🇳</div><div><div class="fan-name">张凯文</div><div class="fan-location">上海，中国</div></div></div>
+<p>从2015年就开始关注他，看着一个17岁少年成长为四届世界冠军，这是最好的F1故事。</p>
+</div>
+<div class="fan-card">
+<div class="fan-card-header"><div class="fan-flag">🇦🇺</div><div><div class="fan-name">Jake Morrison</div><div class="fan-location">墨尔本，澳大利亚</div></div></div>
+<p>他在阿尔伯特公园的首秀就震惊了我。七年过去了，他依然在不断进化。</p>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<div class="footer-inner">
+<div class="footer-top">
+<div class="footer-col">
+<h4>关于本站</h4>
+<ul>
+<li><a href="#biography">生平历史</a></li>
+<li><a href="#events">历史大事</a></li>
+<li><a href="#news">最新新闻</a></li>
+<li><a href="#gallery">精彩照片</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>互动专区</h4>
+<ul>
+<li><a href="#forum">车友论坛</a></li>
+<li><a href="#games">趣味游戏</a></li>
+<li><a href="#fanwall">车迷墙</a></li>
+<li><a href="#stats">数据统计</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>相关链接</h4>
+<ul>
+<li><a href="https://www.redbullracing.com" target="_blank">红牛车队官网</a></li>
+<li><a href="https://www.formula1.com" target="_blank">F1官方网站</a></li>
+<li><a href="https://www.maxverstappen.com" target="_blank">维斯塔潘官网</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>声明</h4>
+<p style="color:#9ca3af;font-size:0.88rem;line-height:1.6">本站为车迷非官方致敬站点，所有内容仅供娱乐和学习交流使用。红牛车队、F1及相关商标归各自所有者所有。</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p> MAX VERSTAPPEN FAN SITE · Built with <span>speed</span> and <span>passion</span></p>
+<p style="margin-top:8px;color:#6b7280;font-size:0.8rem">站长：撒币哥 · "撒最快的币，追最猛的车"</p>
+</div>
+</div>
+</footer>
+
+<script>
+// =====================
+// Hero Canvas - Speed Lines & Particles
+// =====================
+const heroCanvas=document.getElementById('hero-canvas');
+const hCtx=heroCanvas.getContext('2d');
+let heroW,heroH;
+function resizeHero(){heroW=heroCanvas.width=window.innerWidth;heroH=heroCanvas.height=window.innerHeight}
+resizeHero();window.addEventListener('resize',resizeHero);
+
+const particles=[];
+const speedLines=[];
+for(let i=0;i<60;i++)particles.push({x:Math.random()*heroW,y:Math.random()*heroH,r:Math.random()*1.5+0.5,speed:Math.random()*2+0.5,alpha:Math.random()*0.5+0.2});
+for(let i=0;i<20;i++)speedLines.push({x:Math.random()*heroW,y:Math.random()*heroH,len:Math.random()*200+100,speed:Math.random()*15+10,width:Math.random()*1.5+0.5});
+
+function drawHero(){
+hCtx.fillStyle='#0a0a0a';hCtx.fillRect(0,0,heroW,heroH);
+// Grid
+hCtx.strokeStyle='rgba(220,38,38,0.08)';hCtx.lineWidth=1;
+for(let x=0;x<heroW;x+=60){hCtx.beginPath();hCtx.moveTo(x,0);hCtx.lineTo(x,heroH);hCtx.stroke()}
+for(let y=0;y<heroH;y+=60){hCtx.beginPath();hCtx.moveTo(0,y);hCtx.lineTo(heroW,y);hCtx.stroke()}
+// Speed lines
+speedLines.forEach(sl=>{hCtx.strokeStyle='rgba(250,204,21,0.15)';hCtx.lineWidth=sl.width;hCtx.beginPath();hCtx.moveTo(sl.x,sl.y);hCtx.lineTo(sl.x+sl.len,sl.y);hCtx.stroke();sl.x+=sl.speed;if(sl.x>heroW){sl.x=-sl.len;sl.y=Math.random()*heroH}});
+// Particles
+particles.forEach(p=>{hCtx.beginPath();hCtx.arc(p.x,p.y,p.r,0,Math.PI*2);hCtx.fillStyle=`rgba(220,38,38,${p.alpha})`;hCtx.fill();p.x+=p.speed;if(p.x>heroW){p.x=0;p.y=Math.random()*heroH}});
+requestAnimationFrame(drawHero);
+}
+drawHero();
+
+// =====================
+// Scroll Animations
+// =====================
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');if(entry.target.querySelectorAll('.timeline-item').length){entry.target.querySelectorAll('.timeline-item').forEach((item,i)=>setTimeout(()=>item.classList.add('visible'),i*150))}}})},{threshold:0.1});
+document.querySelectorAll('.section').forEach(s=>observer.observe(s));
+
+// =====================
+// Navbar scroll effect
+// =====================
+window.addEventListener('scroll',()=>{const nav=document.getElementById('navbar');if(window.scrollY>50){nav.style.background='rgba(10,10,10,0.98)';nav.style.boxShadow='0 4px 20px rgba(220,38,38,0.15)'}else{nav.style.background='rgba(10,10,10,0.92)';nav.style.boxShadow='none'}});
+
+// =====================
+// Gallery Lightbox
+// =====================
+const lightbox=document.getElementById('lightbox');
+const lbCaption=document.getElementById('lightboxCaption');
+const lbContent=document.getElementById('lightboxContent');
+document.querySelectorAll('.gallery-item').forEach(item=>{
+item.addEventListener('click',()=>{
+if(item.dataset.external)return;
+lbCaption.textContent=item.dataset.caption;
+const img=item.querySelector('.gallery-real-img');
+if(img){lbContent.innerHTML=`<img src="${img.src}" style="max-width:90vw;max-height:80vh;border-radius:8px;border:2px solid rgba(220,38,38,0.3);display:block;">`;}
+else{lbContent.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif;font-size:4rem;color:rgba(255,255,255,0.1);min-height:300px;background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:10px;padding:60px 100px;">PHOTO</div>`;}
+lightbox.classList.add('active');
+});
+});
+function closeLightbox(){lightbox.classList.remove('active')}
+lightbox.addEventListener('click',(e)=>{if(e.target===lightbox)closeLightbox()});
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape')closeLightbox()});
+
+// =====================
+// Forum
+// =====================
+function filterForum(cat,btn){
+document.querySelectorAll('.forum-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');
+document.querySelectorAll('.forum-post').forEach(post=>{if(cat==='all'||post.dataset.cat===cat){post.style.display='block'}else{post.style.display='none'}});
+}
+function addPost(){
+const title=document.getElementById('postTitle').value.trim();
+const body=document.getElementById('postBody').value.trim();
+const cat=document.getElementById('postCat').value;
+if(!title||!body){alert('请填写标题和内容');return}
+const catMap={race:'赛事讨论',tech:'技术分析',fan:'车迷天地',rumor:'转会传闻'};
+const post=document.createElement('div');
+post.className='forum-post';post.dataset.cat=cat;
+post.innerHTML=`<div class="forum-post-header"><div class="forum-avatar">ME</div><div class="forum-author">我</div><div class="forum-time">刚刚</div><span class="forum-tag">${catMap[cat]}</span></div><h4>${title}</h4><p>${body}</p><div class="forum-actions"><span>👍 0</span><span>💬 0</span><span>📤 分享</span></div>`;
+document.getElementById('forumList').prepend(post);
+document.getElementById('postTitle').value='';document.getElementById('postBody').value='';
+}
+
+// =====================
+// Racing Game
+// =====================
+const raceCanvas=document.getElementById('raceCanvas');
+const rCtx=raceCanvas.getContext('2d');
+let raceRunning=false,raceScore=0,raceSpeed=0,carX=300,carY=320,obstacles=[],boosts=[],roadOffset=0,gameLoopId;
+const keys={};
+document.addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))e.preventDefault()});
+document.addEventListener('keyup',e=>keys[e.key]=false);
+
+function startRace(){
+if(raceRunning)return;
+raceRunning=true;raceScore=0;raceSpeed=200;carX=280;carY=320;obstacles=[];boosts=[];roadOffset=0;
+// Ensure canvas size
+const rect=raceCanvas.getBoundingClientRect();raceCanvas.width=rect.width||600;raceCanvas.height=400;
+gameLoop();
+}
+function resetRace(){
+raceRunning=false;cancelAnimationFrame(gameLoopId);
+raceScore=0;raceSpeed=0;document.getElementById('raceScore').textContent='得分: 0 | 速度: 0 km/h';
+rCtx.fillStyle='#0f0f0f';rCtx.fillRect(0,0,raceCanvas.width,raceCanvas.height);
+}
+function gameLoop(){
+if(!raceRunning)return;
+const W=raceCanvas.width,H=raceCanvas.height;
+rCtx.fillStyle='#0f0f0f';rCtx.fillRect(0,0,W,H);
+// Road
+roadOffset=(roadOffset+raceSpeed*0.05)%40;
+rCtx.fillStyle='#1a1a1a';rCtx.fillRect(W*0.15,0,W*0.7,H);
+rCtx.fillStyle='#333';for(let y=roadOffset-40;y<H;y+=40){rCtx.fillRect(W*0.48,y,W*0.04,20)}
+// Move car
+if(keys['ArrowLeft'])carX-=6;
+if(keys['ArrowRight'])carX+=6;
+carX=Math.max(W*0.15+20,Math.min(W*0.85-50,carX));
+// Spawn obstacles
+if(Math.random()<0.02){obstacles.push({x:W*0.15+20+Math.random()*(W*0.7-60),y:-40,w:40,h:40,type:Math.random()>0.3?'rock':'car'})}
+if(Math.random()<0.008){boosts.push({x:W*0.15+20+Math.random()*(W*0.7-40),y:-30,w:30,h:30})}
+// Draw & update obstacles
+obstacles.forEach((obs,i)=>{obs.y+=raceSpeed*0.08;
+if(obs.type==='rock'){rCtx.fillStyle='#6b7280';rCtx.beginPath();rCtx.arc(obs.x+20,obs.y+20,18,0,Math.PI*2);rCtx.fill();rCtx.fillStyle='#4b5563';rCtx.beginPath();rCtx.arc(obs.x+20,obs.y+20,10,0,Math.PI*2);rCtx.fill();}
+else{rCtx.fillStyle='#dc2626';rCtx.fillRect(obs.x,obs.y,obs.w,obs.h);rCtx.fillStyle='#7f1d1d';rCtx.fillRect(obs.x+5,obs.y+obs.h,obs.w-10,5);}
+// Collision
+if(obs.x<carX+45&&obs.x+obs.w>carX+5&&obs.y<carY+60&&obs.y+obs.h>carY+10){raceRunning=false;document.getElementById('raceScore').textContent=`游戏结束！最终得分: ${Math.floor(raceScore)} | 速度: ${Math.floor(raceSpeed)} km/h`;return}
+if(obs.y>H)obstacles.splice(i,1);
+});
+// Draw & update boosts
+boosts.forEach((b,i)=>{b.y+=raceSpeed*0.08;
+rCtx.fillStyle='#facc15';rCtx.beginPath();rCtx.moveTo(b.x+15,b.y);rCtx.lineTo(b.x+30,b.y+15);rCtx.lineTo(b.x+15,b.y+30);rCtx.lineTo(b.x,b.y+15);rCtx.fill();
+rCtx.fillStyle='#0a0a0a';rCtx.font='bold 12px sans-serif';rCtx.fillText('N',b.x+9,b.y+19);
+if(b.x<b.x+15&&b.x+30>carX+5&&b.y<b.y+30&&b.y+30>carY+10){raceSpeed=Math.min(450,raceSpeed+60);boosts.splice(i,1);}
+if(b.y>H)boosts.splice(i,1);
+});
+// Draw car
+rCtx.fillStyle='#1e3a8a';rCtx.fillRect(carX,carY,50,70);
+rCtx.fillStyle='#dc2626';rCtx.fillRect(carX+5,carY+5,40,25);rCtx.fillRect(carX+5,carY+40,40,25);
+rCtx.fillStyle='#facc15';rCtx.fillRect(carX-3,carY+15,4,12);rCtx.fillRect(carX+49,carY+15,4,12);rCtx.fillRect(carX-3,carY+45,4,12);rCtx.fillRect(carX+49,carY+45,4,12);
+rCtx.fillStyle='#0ea5e9';rCtx.fillRect(carX+10,carY+65,30,5);
+// HUD
+raceScore+=raceSpeed*0.001;raceSpeed+=0.05;
+rCtx.fillStyle='rgba(0,0,0,0.6)';rCtx.fillRect(10,10,140,30);rCtx.fillStyle='#facc15';rCtx.font='14px Orbitron';rCtx.fillText(`SCORE: ${Math.floor(raceScore)}`,18,30);
+document.getElementById('raceScore').textContent=`得分: ${Math.floor(raceScore)} | 速度: ${Math.floor(raceSpeed)} km/h`;
+gameLoopId=requestAnimationFrame(gameLoop);
+}
+// Initial blank canvas
+const rr=raceCanvas.getBoundingClientRect();raceCanvas.width=rr.width||600;raceCanvas.height=400;
+rCtx.fillStyle='#0f0f0f';rCtx.fillRect(0,0,raceCanvas.width,raceCanvas.height);
+rCtx.fillStyle='#444';rCtx.font='16px sans-serif';rCtx.textAlign='center';rCtx.fillText('点击"开始游戏"启动极速挑战',raceCanvas.width/2,raceCanvas.height/2);
+
+// =====================
+// Quiz Game
+// =====================
+const quizData=[
+{q:'维斯塔潘的F1首秀是在哪一站？',opts:['澳大利亚大奖赛','马来西亚大奖赛','中国大奖赛','巴林大奖赛'],a:0},
+{q:'维斯塔潘目前效力于哪支车队？',opts:['梅赛德斯','法拉利','红牛车队','迈凯伦'],a:2},
+{q:'维斯塔潘在哪一年首次夺得F1世界冠军？',opts:['2019','2020','2021','2022'],a:2},
+{q:'维斯塔潘的国籍是？',opts:['德国','比利时/荷兰','法国','英国'],a:1},
+{q:'维斯塔潘在2023赛季创下的单季胜场纪录是多少？',opts:['15场','17场','19场','21场'],a:2},
+{q:'维斯塔潘的父亲约斯·维斯塔潘曾是哪个车队的F1车手？',opts:['法拉利','贝纳通/红牛','迈凯伦','威廉姆斯'],a:1},
+{q:'维斯塔潘最年轻分站冠军纪录是在哪个赛道创造的？',opts:['斯帕','蒙扎','巴塞罗那','银石'],a:2},
+{q:'截至2026年，维斯塔潘共获得过几次世界冠军？',opts:['2次','3次','4次','5次'],a:2}
+];
+let quizIndex=0,quizScore=0,quizTotal=0,quizActive=false;
+function startQuiz(){
+if(quizActive)return;quizActive=true;quizIndex=0;quizScore=0;quizTotal=0;document.getElementById('quizResult').style.display='none';document.getElementById('quizStartBtn').style.display='none';showQuestion();
+}
+function showQuestion(){
+if(quizIndex>=quizData.length){endQuiz();return}
+const q=quizData[quizIndex];const area=document.getElementById('quizArea');
+document.getElementById('quizProgress').style.width=`${(quizIndex/quizData.length)*100}%`;
+document.getElementById('quizQuestion').textContent=`${quizIndex+1}. ${q.q}`;
+let html='';
+q.opts.forEach((opt,i)=>{html+=`<button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>`});
+document.getElementById('quizOptions').innerHTML=html;
+document.getElementById('quizScore').textContent=`得分: ${quizScore} / ${quizTotal}`;
+}
+function answerQuiz(idx){
+const q=quizData[quizIndex];const btns=document.querySelectorAll('.quiz-option');
+btns.forEach((btn,i)=>{btn.disabled=true;if(i===q.a)btn.classList.add('correct');else if(i===idx&&i!==q.a)btn.classList.add('wrong');});
+quizTotal++;if(idx===q.a)quizScore++;
+document.getElementById('quizScore').textContent=`得分: ${quizScore} / ${quizTotal}`;
+setTimeout(()=>{quizIndex++;showQuestion();},1200);
+}
+function endQuiz(){
+quizActive=false;document.getElementById('quizProgress').style.width='100%';
+document.getElementById('quizQuestion').textContent='问答挑战完成！';
+document.getElementById('quizOptions').innerHTML='';
+const pct=Math.round((quizScore/quizTotal)*100);
+let msg='';if(pct===100)msg='完美！你是真正的维斯塔潘专家！🏆';else if(pct>=80)msg='太棒了！你对Max非常了解！🌟';else if(pct>=60)msg='不错！继续加油关注F1！👍';else msg='还有提升空间，多看看比赛吧！📺';
+document.getElementById('quizResult').textContent=`最终得分: ${quizScore}/${quizTotal} (${pct}%) — ${msg}`;
+document.getElementById('quizResult').style.display='block';
+document.getElementById('quizStartBtn').style.display='inline-block';
+document.getElementById('quizStartBtn').textContent='再来一次';
+}
+
+// =====================
+// Quotes Carousel
+// =====================
+const quotes=[
+{text:'我不是来交朋友的，我是来赢比赛的。',author:'Max Verstappen'},
+{text:'当你坐进赛车，一切都不重要了。只有你和赛道。',author:'Max Verstappen'},
+{text:'压力是一种特权。没有压力意味着你没有在真正竞争。',author:'Max Verstappen'},
+{text:'我喜欢在极限边缘驾驶的感觉，那是赛车最纯粹的快乐。',author:'Max Verstappen'},
+{text:'父亲教给我最重要的一课：永远不要放弃，哪怕只剩一圈。',author:'Max Verstappen'},
+{text:'我不会为了取悦别人而改变我的驾驶风格。',author:'Max Verstappen'},
+];
+let quoteIdx=0;
+function showQuote(){
+const carousel=document.querySelector('.quotes-carousel');
+carousel.innerHTML=`<div class="quote-item active"><p class="quote-text">${quotes[quoteIdx].text}</p><p class="quote-author">— ${quotes[quoteIdx].author}</p></div>`;
+}
+function nextQuote(){quoteIdx=(quoteIdx+1)%quotes.length;showQuote()}
+function prevQuote(){quoteIdx=(quoteIdx-1+quotes.length)%quotes.length;showQuote()}
+
+// =====================
+// Mobile nav close on click
+// =====================
+document.querySelectorAll('.nav-links a').forEach(link=>{
+link.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open')});
+});
+</script>
+</body>
+</html>
